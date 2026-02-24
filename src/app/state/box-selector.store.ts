@@ -7,12 +7,11 @@ import {
   withState,
 } from '@ngrx/signals';
 import { Option, SelectionsMap } from '../models/option.model';
-import { OPTION_LIST } from '../data/options.mock';
+import { OPTION_LIST } from '../data/options.data';
 import { computed } from '@angular/core';
 
 const saveToStorage = (selections: SelectionsMap, totalPrice: number) => {
   localStorage.setItem('selection-history', JSON.stringify(selections));
-  //localStorage.setItem('total-price', totalPrice.toString());
 };
 
 const loadSelectionHistoryFromStorage = () => {
