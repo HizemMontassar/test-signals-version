@@ -10,7 +10,7 @@ import { Option, SelectionsMap } from '../models/option.model';
 import { OPTION_LIST } from '../data/options.data';
 import { computed } from '@angular/core';
 
-const saveToStorage = (selections: SelectionsMap, totalPrice: number) => {
+const saveToStorage = (selections: SelectionsMap) => {
   localStorage.setItem('selection-history', JSON.stringify(selections));
 };
 
@@ -46,7 +46,10 @@ export const BoxSelectorStore = signalStore(
     selectBox(boxId: number) {
       patchState(store, { selectedBoxId: boxId });
     },
-    selectOption(boxId: number, option: Option) {
+    selectOption(option: Option) {
+      const boxId = store.selectedBoxId();
+      if (boxId === null) return;
+
       const updatedSelectionHistory = {
         ...store.selectionHistory(),
         [boxId]: option,
@@ -59,11 +62,10 @@ export const BoxSelectorStore = signalStore(
         selectedBoxId: nextBoxId <= BOX_COUNT ? nextBoxId : boxId,
       });
 
-      saveToStorage(updatedSelectionHistory, store.totalPrice());
+      saveToStorage(updatedSelectionHistory);
     },
     clearAllBoxes() {
       localStorage.removeItem('selection-history');
-      localStorage.removeItem('total-price');
       patchState(store, {
         selectedBoxId: null,
         selectionHistory: {},
