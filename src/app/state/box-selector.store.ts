@@ -12,7 +12,7 @@ import { computed } from '@angular/core';
 
 const saveToStorage = (selections: SelectionsMap, totalPrice: number) => {
   localStorage.setItem('selection-history', JSON.stringify(selections));
-  localStorage.setItem('total-price', totalPrice.toString());
+  //localStorage.setItem('total-price', totalPrice.toString());
 };
 
 const loadSelectionHistoryFromStorage = () => {
